@@ -3,6 +3,12 @@
 GitHub Action for upload code scanning results to [Pixeebot](https://pixee.ai/)
 so it can fix the issues they found.
 
+## Requirements
+
+`v3` runs on Node 24 and needs GitHub Actions runner v2.327.1 or later.
+GitHub-hosted runners already meet this. If your self-hosted or GitHub
+Enterprise Server runners are older, use `@v2` until you can update them.
+
 ## For SonarCloud Users
 
 For SonarCloud integration, the `pixee/upload-tool-results-action` must be
@@ -45,7 +51,7 @@ confusing it for the typical _project analysis token_.
     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
 - name: Upload SonarQube Results to Pixeebot
-  uses: pixee/upload-tool-results-action@v2
+  uses: pixee/upload-tool-results-action@v3
   if: always() && steps.sonarqube-analysis.outcome == 'success'
   with:
     tool: sonar
@@ -82,7 +88,7 @@ input can be used. In this case, it is assumed that the results file is checked
 into the repository and the provided path is relative to the repository root.
 
 ```yaml
-- uses: pixee/upload-tool-results-action@v2
+- uses: pixee/upload-tool-results-action@v3
   with:
     # Use any supported SARIF tool here
     tool: <[semgrep|checkmarx|...]>
