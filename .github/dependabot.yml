@@ -17,6 +17,13 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@actions/http-client"
         update-types: ["version-update:semver-major"]
+      # The action runs on Node 24, so the typings stay on 24.x to match
+      # the runtime. Bump this together with `using:` in action.yml.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript majors need ts-jest and ncc to support them first.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
